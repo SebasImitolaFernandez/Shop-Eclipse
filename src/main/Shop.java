@@ -21,7 +21,7 @@ import dao.*;
 
 public class Shop {
 
-	private Dao dao = new DaoImplJDBC();
+	private DaoImplJDBC  dao = new DaoImplJDBC();
 
 	private Amount cash = new Amount(100.00);
 //	private Product[] inventory;
@@ -36,6 +36,7 @@ public class Shop {
 	public Shop() {
 		inventory = new ArrayList<Product>();
 		sales = new ArrayList<Sale>();
+		dao.connect();
 	}
 
 	public Amount getCash() {
@@ -471,8 +472,22 @@ public class Shop {
 			System.out.println("No se pueden añadir más productos, se ha alcanzado el máximo de " + inventory.size());
 			return;
 		}
-		inventory.add(product);
-		numberProducts++;
+		 dao.addProduct(product);   
+		 inventory.add(product);
+		 numberProducts++;
+	}
+	
+	public void updateProduct(Product product) {
+	    dao.updateProduct(product);
+	}
+	
+	public boolean deleteProduct(Product product) {
+	    dao.deleteProduct(product.getId());
+	    if (inventory.remove(product)) {
+	        numberProducts--;
+	        return true;
+	    }
+	    return false;
 	}
 
 	/**
