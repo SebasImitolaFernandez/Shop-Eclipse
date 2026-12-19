@@ -21,7 +21,7 @@ import dao.*;
 
 public class Shop {
 
-	private Dao dao = new DaoImplFile();
+	private Dao dao = new DaoImplJDBC();
 
 	private Amount cash = new Amount(100.00);
 //	private Product[] inventory;
@@ -44,7 +44,7 @@ public class Shop {
 
 	public void setCash(Amount cash) {
 		this.cash = cash;
-	}
+	} 
 
 	public ArrayList<Product> getInventory() {
 		return inventory;

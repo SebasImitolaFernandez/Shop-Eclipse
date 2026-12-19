@@ -135,4 +135,19 @@ public class DaoImplFile implements Dao {
 		} 
 		return true;
 	}
+
+	@Override
+	public void addProduct(Product product) {
+		// TODO not implemented
+	}
+
+	@Override
+	public void updateProduct(Product product) {
+		// TODO not implemented
+	}
+
+	@Override
+	public void deleteProduct(int productId) {
+		// TODO not implemented
+	}
 }
